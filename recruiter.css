@@ -31,3 +31,13 @@ body.inside-door{overflow:hidden}
 #journey .timeline article:last-child{margin-bottom:0}
 @media not all{#door-room{padding:22px 7%}.room-content{padding:35px 0}.room-mark{font-size:45px}.room-hint{margin-top:30px}#journey{gap:15px}#journey .journey-title{position:static;padding-bottom:10px}#journey .big-year{font-size:85px}#journey .timeline{padding-left:20px;margin-left:4px}#journey .timeline article{padding:24px;transform:rotateY(-3deg);margin-bottom:25px}#journey .timeline article:before{left:-26px}}
 @media(prefers-reduced-motion:reduce){#about.entering-door,#door-room[open]{animation:none!important}#journey .timeline article{transform:none!important;transition:none!important}}
+
+/* Brighter versions of the same three door colours, on every screen. */
+#about .door-face.blue{background:linear-gradient(145deg,#79b2cc,#5591ad)}
+#about .door-face.purple{background:linear-gradient(145deg,#b5a1d5,#9781bb)}
+#about .door-face.green{background:linear-gradient(145deg,#b0cca0,#8eaf80)}
+#about .door-face{color:#172322;box-shadow:inset 0 0 0 7px #ffffff24,inset 0 0 0 11px #00000012}
+#about .door-face:after{border-color:#ffffff55}
+#about .door-bottom{opacity:.85}
+/* Lift the door prompt clear of the inset border. */
+#about .door-bottom{transform:translateY(-14px)}
