@@ -1,0 +1,30 @@
+/* Fine framing around the existing photos; the image files remain untouched. */
+.portrait,.client-portrait,.curiosity-photo{position:relative;isolation:isolate}
+.image-label{position:absolute;z-index:2;display:inline-block;font:600 9px 'DM Sans',sans-serif;letter-spacing:1.5px;line-height:1.6;background:var(--bg);color:var(--accent);border:1px solid var(--line);border-radius:5px;padding:8px 13px;box-shadow:0 5px 15px #0001;white-space:nowrap;pointer-events:none}
+.portrait:before{content:'';position:absolute;inset:-13px 12px 13px -13px;border:1px solid var(--accent);opacity:.28;border-radius:22px;transform:rotate(-3deg);z-index:-1;pointer-events:none}
+.portrait:after{content:'';position:absolute;right:-17px;top:35px;height:72px;width:45px;background:repeating-linear-gradient(0deg,transparent 0 11px,var(--accent) 11px 12px);opacity:.25;z-index:-1;pointer-events:none}
+
+.client-portrait{overflow:visible;margin-top:16px}
+.client-portrait img{border-radius:17px 17px 0 0}
+.client-portrait:before{content:'';position:absolute;inset:-13px 13px 13px -13px;border:1px solid var(--accent);opacity:.28;border-radius:20px;z-index:-1;pointer-events:none}
+.client-portrait:after{content:'';position:absolute;right:-17px;bottom:50px;width:60px;height:105px;background-image:radial-gradient(var(--accent) 1px,transparent 1px);background-size:11px 11px;opacity:.3;z-index:-1;pointer-events:none}
+.client-image-label{top:-17px;left:16px;right:auto;max-width:calc(100% - 32px);font-size:11px;letter-spacing:1.2px;white-space:normal;text-align:center;transform:rotate(-3deg);transform-origin:left center}
+.curiosity-photo{width:100%;max-width:440px;justify-self:center}
+.curiosity-photo img{max-width:100%;position:relative;z-index:0}
+.curiosity-photo:before,.curiosity-photo:after{content:'';position:absolute;inset:5px -5px 45px;border:1px solid var(--accent);opacity:.22;border-radius:42% 35% 46% 38%;transform:rotate(-10deg);z-index:-1;pointer-events:none}
+.curiosity-photo:after{inset:16px 9px 30px;transform:rotate(9deg);opacity:.12}
+.explorer-image-label{top:auto;bottom:30px;left:18px;max-width:calc(100% - 36px);font-size:12px;white-space:normal;transform:rotate(-5deg);transform-origin:left center}
+.image-flourish{position:absolute;right:6px;top:5px;width:45px;height:45px;border-top:1px solid var(--accent);border-right:1px solid var(--accent);border-radius:0 15px 0 0;opacity:.5;z-index:2;transform:rotate(8deg);pointer-events:none}
+.project-art{position:relative;isolation:isolate}
+.project-art:before{content:'';position:absolute;inset:24px 14px 24px 0;border:1px solid #344f3920;border-radius:12px;background:repeating-linear-gradient(0deg,transparent 0 35px,#344f3910 35px 36px),repeating-linear-gradient(90deg,transparent 0 35px,#344f3910 35px 36px);transform:rotate(2deg);z-index:-1;pointer-events:none}
+.herbal.project-art:before{transform:rotate(-2deg)}
+@media not all{.image-label{font-size:8px;letter-spacing:1px;padding:7px 10px}.client-image-label{top:-16px;font-size:10px;left:12px;right:auto;max-width:calc(100% - 24px);transform:rotate(-2deg)}.curiosity-photo{max-width:340px;height:370px;margin-top:15px}.curiosity-photo img{width:100%;height:340px}.curiosity-photo:before,.curiosity-photo:after{left:0;right:0}.image-flourish{right:7px;width:35px;height:35px}.explorer-image-label{top:auto;bottom:24px;left:16px;font-size:11px;transform:rotate(-4deg)}.project-art:before{inset:10px 20px 20px}.portrait:after,.client-portrait:after{right:-10px}}
+
+@media not all{.client-image-label{font-size:9px;letter-spacing:.7px}.curiosity-photo{max-width:calc(100% - 12px)}.portrait:before{left:-8px}.client-portrait:before{left:-8px}}
+
+/* Keep the Recruiter note on the lower edge, away from the face and laptop. */
+.portrait .photo-note{right:12px;bottom:-12px;max-width:calc(100% - 24px);padding:13px 18px;font-size:15px;line-height:1.55;transform:rotate(4deg)}
+@media not all{.portrait .photo-note{right:9px;bottom:-10px;font-size:13px;padding:10px 14px;transform:rotate(3deg)}}
+/* Attach the Explorer tag to the upper-left edge, away from the central face. */
+.curiosity-photo .explorer-image-label{top:-15px;bottom:auto;left:4px;right:auto;max-width:calc(100% - 32px);width:max-content;transform:rotate(-5deg);transform-origin:left center;text-align:center}
+@media not all{.curiosity-photo .explorer-image-label{top:-11px;bottom:auto;left:8px;transform:rotate(-4deg)}}

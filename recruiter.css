@@ -1,0 +1,33 @@
+/* Recruiter: travelling through a doorway, then into a quiet full-screen room. */
+body.inside-door{overflow:hidden}
+.door-instruction{color:var(--muted);font-size:12px;padding:25px 0 15px}
+#about{transform-origin:var(--entry-x,50%) var(--entry-y,50%)}
+#about.entering-door{animation:through-door .65s cubic-bezier(.5,0,.2,1) both;position:relative;z-index:25;pointer-events:none}
+@keyframes through-door{0%,35%{transform:scale(1);opacity:1}100%{transform:scale(2.7);opacity:0}}
+#door-room{--room-accent:#9cc8df;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:35px 7%;border:0;border-radius:0;background:#132128;color:#eff3ef;overflow-x:hidden;overflow-y:auto;isolation:isolate}
+#door-room[data-room=qa]{--room-accent:#c7b4e4;background:#221e30}#door-room[data-room=me]{--room-accent:#b6d2a6;background:#18281f}
+#door-room[open]{display:flex;flex-direction:column;animation:room-arrival .5s ease-out}
+#door-room::backdrop{background:#101916}
+@keyframes room-arrival{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+.room-perspective{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#ffffff0a,transparent 65%);perspective:800px}
+.room-wall{position:absolute;top:0;bottom:0;width:18%;border:1px solid #ffffff15;background:linear-gradient(90deg,#0004,#ffffff03);transform-origin:center}
+.wall-left{left:-6%;transform:rotateY(38deg)}.wall-right{right:-6%;transform:rotateY(-38deg)}
+.room-floor{position:absolute;left:-40%;right:-40%;height:65%;bottom:-35%;transform:rotateX(65deg);background:repeating-linear-gradient(90deg,transparent 0 100px,#ffffff0b 101px 102px),repeating-linear-gradient(0deg,transparent 0 100px,#ffffff0b 101px 102px);border-top:1px solid #ffffff1a}
+.room-return{align-self:flex-start;border:1px solid #ffffff35;background:#ffffff08;border-radius:30px;padding:12px 20px;font-size:13px;color:#eff3ef}
+.room-return:hover{background:#ffffff16}.room-content{max-width:830px;width:100%;margin:auto;position:relative;padding:55px 0 40px}
+#door-room .eyebrow{color:var(--room-accent)}.room-mark{display:block;font:500 65px monospace;color:var(--room-accent);margin:18px 0 25px}
+#door-room h2{font-size:clamp(35px,5.7vw,72px);line-height:1.12;letter-spacing:-2px;margin-bottom:25px}
+#room-description{font-size:clamp(16px,1.7vw,20px);line-height:1.9;color:#cad3ce;max-width:750px}
+.room-skills{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}.room-skills span{padding:9px 14px;border:1px solid #ffffff26;border-radius:30px;font-size:12px;color:var(--room-accent)}
+.room-hint{color:#a7b5ac;font-size:11px;margin:45px 0 0;letter-spacing:.6px}
+/* A fixed year beside a dimensional ribbon of milestones. */
+#journey{align-items:start;gap:65px;position:relative}
+#journey .journey-title{position:sticky;top:125px;align-self:start;padding-bottom:35px}
+#journey .big-year{display:block;font-size:clamp(75px,8vw,120px);letter-spacing:-6px;text-shadow:1px 1px 0 #7e9167,3px 3px 0 #647454,6px 7px 0 #0002,12px 18px 25px #0003}
+#journey .timeline{perspective:1100px;padding:25px 0 25px 28px}
+#journey .timeline article{padding:30px;margin-bottom:35px;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:7px 9px 0 -3px var(--bg),8px 10px 0 -3px var(--line),0 20px 35px #0001;transform:rotateY(-7deg) scale(.97);transform-origin:left center;transition:transform .65s ease,border-color .65s,box-shadow .65s;backface-visibility:hidden}
+#journey .timeline article:before{left:-34px;top:40px}
+#journey .timeline article.chapter-active{transform:rotateY(0) scale(1);border-color:var(--accent);box-shadow:0 22px 45px #0002}
+#journey .timeline article:last-child{margin-bottom:0}
+@media not all{#door-room{padding:22px 7%}.room-content{padding:35px 0}.room-mark{font-size:45px}.room-hint{margin-top:30px}#journey{gap:15px}#journey .journey-title{position:static;padding-bottom:10px}#journey .big-year{font-size:85px}#journey .timeline{padding-left:20px;margin-left:4px}#journey .timeline article{padding:24px;transform:rotateY(-3deg);margin-bottom:25px}#journey .timeline article:before{left:-26px}}
+@media(prefers-reduced-motion:reduce){#about.entering-door,#door-room[open]{animation:none!important}#journey .timeline article{transform:none!important;transition:none!important}}
