@@ -95,3 +95,6 @@ header nav a[hidden]{display:none!important}
 /* Client: slate and soft blue, distinct from Recruiter's yellow and Explorer's green. */
 body[data-profile=client]{--bg:#17232f;--panel:#203242;--fg:#f1f4f7;--muted:#afbdca;--line:#b7cde22b;--accent:#aacdf2;--ink:#172b40;--header:#17232fee}
 html[data-theme=light] body[data-profile=client]{--bg:#f3f6fa;--panel:#e6edf5;--fg:#203348;--muted:#52677d;--line:#294c7029;--accent:#315e8c;--ink:#ffffff;--header:#f3f6faee}
+
+/* Phones: the desktop layout is scaled up for readability; the top bar keeps one row by tightening its spacing. */
+@media (max-width:820px){header{gap:12px}header .brand{font-size:22px}header nav{gap:18px;margin-right:12px}#switch-profile,#theme{width:124px}}
